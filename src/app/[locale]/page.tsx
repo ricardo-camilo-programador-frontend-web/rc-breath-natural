@@ -9,6 +9,14 @@ import BestProductsSection from "@/blocks/sections/bestProductstSection";
 import Loading from "@/components/Loading";
 import { SITE_URL } from "@/lib/site";
 import { languageAlternates, localeUrl } from "@/lib/seo";
+import { locales } from "@/config/i18n-config";
+import { setRequestLocale } from "next-intl/server";
+
+export const dynamic = "force-static";
+
+export function generateStaticParams() {
+  return locales.map((locale) => ({ locale }));
+}
 
 export async function generateMetadata({
   params,
@@ -39,7 +47,8 @@ export async function generateMetadata({
   };
 }
 
-const Home: FC = () => {
+const Home = async ({ params }: { params: Promise<{ locale: string }> }) => {
+  setRequestLocale((await params).locale);
   return (
     <Suspense fallback={
       <Loading />
