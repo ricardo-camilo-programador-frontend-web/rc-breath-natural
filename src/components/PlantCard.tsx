@@ -4,6 +4,8 @@ import { Plant } from "@/types/plant.types";
 import Image from "next/image";
 import { BuyShortcut } from "@/blocks/buyShortcut";
 import { BotanicalDetailsAccordion } from "@/components/plants/BotanicalDetailsAccordion";
+import { Link } from "@/i18n/routing";
+import { findHomePlantBySlug } from "@/lib/plants/find-home-plant";
 
 const DEFAULT_PRICE = "$59.99";
 
@@ -50,7 +52,13 @@ export function PlantCard({ plant, showScientificDetails = false }: PlantCardPro
       {/* Content section */}
       <div className="p-4">
         <h3 className="text-white font-semibold text-lg leading-tight line-clamp-2">
-          {displayName}
+          {findHomePlantBySlug(plant.slug) ? (
+            <Link href={`/plants/${plant.slug}`} className="hover:underline underline-offset-4">
+              {displayName}
+            </Link>
+          ) : (
+            displayName
+          )}
         </h3>
         {plant.common_name && (
           <p className="text-white/60 text-sm italic mt-1 truncate">
