@@ -11,12 +11,12 @@ interface IntroWarningModalProps {
 }
 
 export default function IntroWarningModal({ linkedinUrl, portfolioUrl }: IntroWarningModalProps) {
-  const [isOpen, setIsOpen] = useState(false);
   const [isMounted, setIsMounted] = useState(false);
 
   const {
-    hasSeenModal,
+    isOpen,
     analyticsEnabled,
+    closeModal,
     setHasSeenModal,
     setAnalyticsEnabled,
     setLastVisit,
@@ -30,20 +30,10 @@ export default function IntroWarningModal({ linkedinUrl, portfolioUrl }: IntroWa
   useEffect(() => {
     setIsMounted(true);
     setLastVisit(new Date().toISOString());
-
-    const timer = setTimeout(() => {
-      if (hasSeenModal) {
-        setIsOpen(false);
-      } else {
-        setIsOpen(true);
-      }
-    }, 1000);
-
-    return () => clearTimeout(timer);
-  }, [hasSeenModal, setLastVisit]);
+  }, [setLastVisit]);
 
   const handleCloseModal = () => {
-    setIsOpen(false);
+    closeModal();
     setHasSeenModal(true);
   };
 

@@ -9,6 +9,9 @@ interface IntroModalState {
   setAnalyticsEnabled: (value: boolean) => void;
   setLastVisit: (value: string) => void;
   clearAfterOneHour: () => void;
+  isOpen: boolean;
+  openModal: () => void;
+  closeModal: () => void;
 }
 
 export const useIntroModalStore = create<IntroModalState>()(
@@ -20,6 +23,9 @@ export const useIntroModalStore = create<IntroModalState>()(
       setHasSeenModal: (value) => set({ hasSeenModal: value }),
       setAnalyticsEnabled: (value) => set({ analyticsEnabled: value }),
       setLastVisit: (value) => set({ lastVisit: value }),
+      isOpen: false,
+      openModal: () => set({ isOpen: true }),
+      closeModal: () => set({ isOpen: false }),
       clearAfterOneHour: () => {
         const oneHourAgo = new Date();
         oneHourAgo.setHours(oneHourAgo.getHours() - 1);
@@ -38,6 +44,12 @@ export const useIntroModalStore = create<IntroModalState>()(
     }),
     {
       name: "intro-modal-storage",
+      // isOpen is UI state: it must not be restored on the next visit.
+      partialize: (state) => ({
+        hasSeenModal: state.hasSeenModal,
+        analyticsEnabled: state.analyticsEnabled,
+        lastVisit: state.lastVisit,
+      }),
     }
   )
 );

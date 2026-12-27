@@ -1,5 +1,5 @@
 import { Testimonial } from "@/types/testimonial";
-import Logo from "@/app/favicon.ico";
+import AvatarImage from "@/assets/images/android-launchericon-192-192.png";
 import { useTranslations } from "next-intl";
 
 export const useTestimonials = (): Testimonial[] => {
@@ -33,7 +33,7 @@ export const useTestimonials = (): Testimonial[] => {
       name: getTestimonialField(testimonialNumber, 'name', `User ${testimonialNumber}`),
       rating: getTestimonialField(testimonialNumber, 'rating', 5),
       testimonial: getTestimonialField(testimonialNumber, 'testimonial', ''),
-      avatarUrl: Logo.src,
+      avatarUrl: AvatarImage.src,
     };
   };
 

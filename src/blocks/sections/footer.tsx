@@ -6,6 +6,7 @@ import { getRandomLinkForRedirection } from "@/utils/getRandomLinkForRedirection
 import { getUniqueId } from "@/utils/getUniqueId";
 import Button from "@/components/Button";
 import { BuyMeCoffee } from "@/components/BuyMeCoffee";
+import { IntroModalTrigger } from "@/blocks/IntroModalTrigger";
 
 const Footer: FC = () => {
   const t = useTranslations('footer');
@@ -25,6 +26,7 @@ const Footer: FC = () => {
                   a: (chunks) => <a href={getRandomLinkForRedirection()} className="text-gray-300 hover:text-white transition-colors">{chunks}</a>,
                 })}
               </p>
+              <IntroModalTrigger />
             </div>
 
             <div className="flex flex-col gap-4 w-full max-w-[25rem] md:ml-auto">
