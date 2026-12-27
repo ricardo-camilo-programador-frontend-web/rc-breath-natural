@@ -1,3 +1,10 @@
+import dieffenbachiaPlantPotImage from "@/assets/images/dieffenbachia-plant-pot.webp";
+import hostaPlantWhiteVaseImage from "@/assets/images/hosta-plant-white-vase.webp";
+import succulentMintPotImage from "@/assets/images/succulent-mint-pot.webp";
+import aloeModernDecorImage from "@/assets/images/aloe-modern-decor.webp";
+import birdParadiseWhitePotImage from "@/assets/images/bird-paradise-white-pot.webp";
+import cactusTerracottaPotImage from "@/assets/images/cactus-terracotta-pot.webp";
+import monsteraDarkPedestalImage from "@/assets/images/monstera-dark-pedestal.webp";
 import { Plant } from "@/types/plant.types";
 
 export const homePlants: Plant[] = [
@@ -13,7 +20,7 @@ export const homePlants: Plant[] = [
     rank: "species",
     family_common_name: "Araceae",
     genus_id: 3275,
-    image_url: "/_next/static/media/dieffenbachia-plant-pot.webp",
+    image_url: dieffenbachiaPlantPotImage.src,
     synonyms: ["Dieffenbachia maculata", "Caladium maculatum"],
     genus: "Dieffenbachia",
     family: "Araceae",
@@ -31,7 +38,7 @@ export const homePlants: Plant[] = [
     rank: "species",
     family_common_name: "Asparagaceae",
     genus_id: 3276,
-    image_url: "/_next/static/media/hosta-plant-white-vase.webp",
+    image_url: hostaPlantWhiteVaseImage.src,
     synonyms: ["Hosta caerulea", "Hosta sieboldiana"],
     genus: "Hosta",
     family: "Asparagaceae",
@@ -49,7 +56,7 @@ export const homePlants: Plant[] = [
     rank: "species",
     family_common_name: "Asparagaceae",
     genus_id: 3276,
-    image_url: "/_next/static/media/succulent-mint-pot.webp",
+    image_url: succulentMintPotImage.src,
     synonyms: [],
     genus: "Hosta",
     family: "Asparagaceae",
@@ -67,7 +74,7 @@ export const homePlants: Plant[] = [
     rank: "species",
     family_common_name: "Asphodelaceae",
     genus_id: 3277,
-    image_url: "/_next/static/media/aloe-modern-decor.webp",
+    image_url: aloeModernDecorImage.src,
     synonyms: ["Aloe vera var. chinensis"],
     genus: "Aloe",
     family: "Asphodelaceae",
@@ -85,7 +92,7 @@ export const homePlants: Plant[] = [
     rank: "species",
     family_common_name: "Strelitziaceae",
     genus_id: 3278,
-    image_url: "/_next/static/media/bird-paradise-white-pot.webp",
+    image_url: birdParadiseWhitePotImage.src,
     synonyms: ["Strelitzia parvifolia"],
     genus: "Strelitzia",
     family: "Strelitziaceae",
@@ -103,7 +110,7 @@ export const homePlants: Plant[] = [
     rank: "species",
     family_common_name: "Cactaceae",
     genus_id: 3279,
-    image_url: "/_next/static/media/cactus-terracotta-pot.webp",
+    image_url: cactusTerracottaPotImage.src,
     synonyms: ["Kroenleinia grusonii"],
     genus: "Echinocactus",
     family: "Cactaceae",
@@ -121,7 +128,7 @@ export const homePlants: Plant[] = [
     rank: "species",
     family_common_name: "Araceae",
     genus_id: 3280,
-    image_url: "/_next/static/media/monstera-dark-pedestal.webp",
+    image_url: monsteraDarkPedestalImage.src,
     synonyms: ["Philodendron pertusum"],
     genus: "Monstera",
     family: "Araceae",
