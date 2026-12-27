@@ -1,5 +1,8 @@
 import { PlantApiResponse } from '@/types/plant.types';
 
+/** Upstream Data Cache window, aligned with the catalog endpoint's 1-day s-maxage. */
+const PLANTS_REVALIDATE_SECONDS = 86400
+
 export class PlantsService {
   private readonly apiUrl = process.env.TREFLE_API_KEY;
 
@@ -9,7 +12,7 @@ export class PlantsService {
         `https://trefle.io/api/v1/plants?token=${this.apiUrl}`,
         {
           cache: 'force-cache',
-          next: { tags: ['plants'] }
+          next: { tags: ['plants'], revalidate: PLANTS_REVALIDATE_SECONDS }
         }
       );
 
