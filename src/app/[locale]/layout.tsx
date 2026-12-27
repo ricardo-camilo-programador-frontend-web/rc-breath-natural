@@ -9,7 +9,7 @@ import { Analytics } from "@/components/Analytics";
 import ScrollToTop from "@/components/ScrollToTop";
 import { NextIntlClientProvider } from "next-intl";
 import { PortfolioShortcut } from "@/blocks/portfolioShortcut";
-import { getDirection, Locale } from "@/config/i18n-config";
+import { getDirection, Locale, localeLanguageTags } from "@/config/i18n-config";
 import { Toaster } from 'sonner';
 import "@/assets/styles/globals.css";
 import "@/assets/styles/pageTransition.css";
@@ -33,28 +33,6 @@ export const metadata: Metadata = {
   title: "Breath Natural | Premium Indoor Plants & Decorative Greenery",
   description:
     "Transform your space with our curated collection of air-purifying indoor plants, exotic succulents, and stylish decorative greenery. Expert care guides, free shipping, and sustainable packaging included.",
-  keywords: [
-    "indoor plants",
-    "decorative plants",
-    "air-purifying plants",
-    "low maintenance indoor plants",
-    "office plants",
-    "modern houseplants",
-    "succulents delivery",
-    "rare indoor plants",
-    "plant decor",
-    "urban gardening",
-    "pet-safe plants",
-    "vertical garden kits",
-    "plant accessories",
-    "botanical home decor",
-    "plant care essentials",
-    "indoor gardening supplies",
-    "luxury plant pots",
-    "biophilic design plants",
-    "plant subscription box",
-    "indoor plant consultation"
-  ],
   openGraph: {
     title: "Breath Natural | Premium Indoor Plants & Modern Plant Decor",
     description:
@@ -90,7 +68,7 @@ export default async function RootLayout({
   const messages = (await import(`@/messages/${locale}.json`)).default;
 
   return (
-    <html lang={locale} dir={getDirection(locale as Locale) ? "rtl" : "ltr"}>
+    <html lang={localeLanguageTags[locale as Locale]} dir={getDirection(locale as Locale) ? "rtl" : "ltr"}>
       <head>
         <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5, user-scalable=yes" />
       </head>

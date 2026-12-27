@@ -10,27 +10,37 @@ import type { Metadata } from "next";
 import Script from "next/script";
 import { PlantCatalogClient } from "@/components/plants/PlantCatalogClient";
 import { homePlants } from "@/data/homePlants";
+import { SITE_URL } from "@/lib/site";
+import { languageAlternates, localeUrl } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Plant Collection | Breath Natural - Premium Indoor Plants",
-  description: "Explore our complete collection of air-purifying indoor plants, exotic succulents, and decorative greenery. Expert care guides and sustainable packaging included.",
-  keywords: ["indoor plants collection", "plant catalog", "air purifying plants", "decorative greenery", "plant species", "succulent collection", "rare plants"],
-  openGraph: {
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  const url = localeUrl(SITE_URL, locale, 'plants');
+  return {
     title: "Plant Collection | Breath Natural - Premium Indoor Plants",
-    description: "Browse our complete plant collection featuring rare species, air-purifying greens, and expert care guides for homes and offices.",
-    url: "https://breath-natural-nextjs-chronicles.netlify.app/plants",
-    siteName: "Breath Natural",
-    type: "website",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Plant Collection | Breath Natural - Premium Indoor Plants",
-    description: "Browse our complete plant collection featuring rare species and expert care guides.",
-  },
-  alternates: {
-    canonical: 'https://breath-natural-nextjs-chronicles.netlify.app/plants',
-  },
-};
+    description: "Explore our complete collection of air-purifying indoor plants, exotic succulents, and decorative greenery. Expert care guides and sustainable packaging included.",
+    openGraph: {
+      title: "Plant Collection | Breath Natural - Premium Indoor Plants",
+      description: "Browse our complete plant collection featuring rare species, air-purifying greens, and expert care guides for homes and offices.",
+      url,
+      siteName: "Breath Natural",
+      type: "website",
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: "Plant Collection | Breath Natural - Premium Indoor Plants",
+      description: "Browse our complete plant collection featuring rare species and expert care guides.",
+    },
+    alternates: {
+      canonical: url,
+      languages: languageAlternates(SITE_URL, 'plants'),
+    },
+  };
+}
 
 const PlantsPage: FC = async () => {
   const t = await getTranslations('plants');
@@ -68,12 +78,6 @@ const PlantsPage: FC = async () => {
           image: plant.image_url,
           description: `Beautiful ${plant.family} plant - ${plant.scientific_name}`,
           brand: "Breath Natural",
-          offers: {
-            "@type": "Offer",
-            price: "59.99",
-            priceCurrency: "USD",
-            availability: "https://schema.org/InStock",
-          },
           additionalProperty: [
             {
               "@type": "PropertyValue",

@@ -45,3 +45,4 @@ next-env.d.ts
 .scannerwork/
 sonar-results/
 *.sonar
+.openclaude-profile.json
