@@ -3,6 +3,17 @@ export const defaultLocale = 'en' as const;
 
 export type Locale = (typeof locales)[number];
 
+/** BCP 47 tags for `lang` and hreflang. Route segments stay short (e.g. `br`), tags must be valid. */
+export const localeLanguageTags: Record<Locale, string> = {
+  en: 'en',
+  br: 'pt-BR',
+  hi: 'hi',
+  jp: 'ja',
+  de: 'de',
+  ar: 'ar',
+  pl: 'pl',
+};
+
 export const rtlLocales = ['ar'] as const;
 
 export const isRTL = (locale: Locale): boolean => {

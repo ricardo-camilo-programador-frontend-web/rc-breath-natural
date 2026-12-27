@@ -9,7 +9,7 @@ import { Analytics } from "@/components/Analytics";
 import ScrollToTop from "@/components/ScrollToTop";
 import { NextIntlClientProvider } from "next-intl";
 import { PortfolioShortcut } from "@/blocks/portfolioShortcut";
-import { getDirection, Locale } from "@/config/i18n-config";
+import { getDirection, Locale, localeLanguageTags } from "@/config/i18n-config";
 import { Toaster } from 'sonner';
 import "@/assets/styles/globals.css";
 import "@/assets/styles/pageTransition.css";
@@ -90,7 +90,7 @@ export default async function RootLayout({
   const messages = (await import(`@/messages/${locale}.json`)).default;
 
   return (
-    <html lang={locale} dir={getDirection(locale as Locale) ? "rtl" : "ltr"}>
+    <html lang={localeLanguageTags[locale as Locale]} dir={getDirection(locale as Locale) ? "rtl" : "ltr"}>
       <head>
         <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5, user-scalable=yes" />
       </head>

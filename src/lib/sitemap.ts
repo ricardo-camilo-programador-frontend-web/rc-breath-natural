@@ -1,28 +1,19 @@
 import type { MetadataRoute } from 'next'
 import { locales } from '@/config/i18n-config'
+import { languageAlternates, localeUrl } from '@/lib/seo'
 
-const PAGES = ['', 'checkout', 'contact', 'orders', 'plants'] as const
-
-const join = (base: string, path: string) =>
-  path ? `${base.replace(/\/+$/, '')}/${path.replace(/^\/+/, '')}` : base.replace(/\/+$/, '')
+/** Public, indexable pages. Checkout, orders and user areas are excluded (see robots). */
+const PAGES = ['', 'contact', 'plants'] as const
 
 export function buildSitemap(baseUrl: string, lastModified = new Date().toISOString()): MetadataRoute.Sitemap {
-  const entries: MetadataRoute.Sitemap = [
-    { url: join(baseUrl, ''), lastModified, changeFrequency: 'monthly', priority: 1 },
-  ]
-  for (const page of PAGES) {
-    const languages = Object.fromEntries(
-      locales.map((l) => [l, join(baseUrl, page ? `${l}/${page}` : l)]),
-    )
-    for (const locale of locales) {
-      entries.push({
-        url: languages[locale],
-        lastModified,
-        changeFrequency: 'monthly',
-        priority: page === '' ? 1 : 0.8,
-        alternates: { languages },
-      })
-    }
-  }
-  return entries
+  return PAGES.flatMap((page) => {
+    const languages = languageAlternates(baseUrl, page)
+    return locales.map((locale) => ({
+      url: localeUrl(baseUrl, locale, page),
+      lastModified,
+      changeFrequency: 'monthly' as const,
+      priority: page === '' ? 1 : 0.8,
+      alternates: { languages },
+    }))
+  })
 }

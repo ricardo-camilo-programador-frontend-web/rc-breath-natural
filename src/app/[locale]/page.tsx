@@ -7,24 +7,37 @@ import DefaultLayout from "@/layouts/DefaultLayout";
 import TestimonialSection from "@/blocks/sections/testimonialSection";
 import BestProductsSection from "@/blocks/sections/bestProductstSection";
 import Loading from "@/components/Loading";
+import { SITE_URL } from "@/lib/site";
+import { languageAlternates, localeUrl } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Home | Breath Natural - Premium Indoor Plants",
-  description: "Discover our curated collection of air-purifying indoor plants, exotic succulents, and stylish decorative greenery. Free shipping and expert care guides included.",
-  keywords: ["indoor plants", "home plants", "air purifying plants", "decorative plants", "plant decor", "urban jungle"],
-  openGraph: {
-    title: "Home | Breath Natural - Premium Indoor Plants & Decorative Greenery",
-    description: "Transform your space with our designer-curated plant collection featuring rare species, air-purifying greens, and complete care solutions.",
-    url: "https://breath-natural-nextjs-chronicles.netlify.app/",
-    siteName: "Breath Natural",
-    type: "website",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Breath Natural - Premium Indoor Plants",
-    description: "Discover our curated collection of air-purifying indoor plants with free shipping and expert care guides.",
-  },
-};
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  const url = localeUrl(SITE_URL, locale);
+  return {
+    title: "Home | Breath Natural - Premium Indoor Plants",
+    description: "Discover our curated collection of air-purifying indoor plants, exotic succulents, and stylish decorative greenery. Free shipping and expert care guides included.",
+    openGraph: {
+      title: "Home | Breath Natural - Premium Indoor Plants & Decorative Greenery",
+      description: "Transform your space with our designer-curated plant collection featuring rare species, air-purifying greens, and complete care solutions.",
+      url,
+      siteName: "Breath Natural",
+      type: "website",
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: "Breath Natural - Premium Indoor Plants",
+      description: "Discover our curated collection of air-purifying indoor plants with free shipping and expert care guides.",
+    },
+    alternates: {
+      canonical: url,
+      languages: languageAlternates(SITE_URL),
+    },
+  };
+}
 
 const Home: FC = () => {
   return (

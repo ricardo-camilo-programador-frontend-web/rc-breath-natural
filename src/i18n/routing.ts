@@ -8,6 +8,8 @@ export const routing = defineRouting({
 
   // Used when no locale matches
   defaultLocale: "en",
+  // hreflang comes from page metadata and the sitemap, with valid BCP 47 tags
+  alternateLinks: false,
 });
 
 // Lightweight wrappers around Next.js' navigation APIs
