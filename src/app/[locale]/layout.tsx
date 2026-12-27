@@ -33,28 +33,6 @@ export const metadata: Metadata = {
   title: "Breath Natural | Premium Indoor Plants & Decorative Greenery",
   description:
     "Transform your space with our curated collection of air-purifying indoor plants, exotic succulents, and stylish decorative greenery. Expert care guides, free shipping, and sustainable packaging included.",
-  keywords: [
-    "indoor plants",
-    "decorative plants",
-    "air-purifying plants",
-    "low maintenance indoor plants",
-    "office plants",
-    "modern houseplants",
-    "succulents delivery",
-    "rare indoor plants",
-    "plant decor",
-    "urban gardening",
-    "pet-safe plants",
-    "vertical garden kits",
-    "plant accessories",
-    "botanical home decor",
-    "plant care essentials",
-    "indoor gardening supplies",
-    "luxury plant pots",
-    "biophilic design plants",
-    "plant subscription box",
-    "indoor plant consultation"
-  ],
   openGraph: {
     title: "Breath Natural | Premium Indoor Plants & Modern Plant Decor",
     description:
